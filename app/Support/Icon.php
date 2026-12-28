@@ -1,0 +1,143 @@
+<?php
+
+namespace App\Support;
+
+/**
+ * Inline stroke SVG icon set (24x24 grid). Used on the public site and offered
+ * as an icon picker in the admin panel.
+ */
+class Icon
+{
+    public const PATHS = [
+        'leaf' => '<path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19c3-4 6-7 10-9"/>',
+        'recycle' => '<path d="M7 19H4.5a1.5 1.5 0 0 1-1.3-2.2L5 13.5"/><path d="M11 19h8.5a1.5 1.5 0 0 0 1.3-2.2l-1.6-2.8"/><path d="M9.5 5.2l1.2-2a1.5 1.5 0 0 1 2.6 0l4.2 7.3"/><path d="M14 17l-3 2 3 2"/><path d="M6.5 9.5L5 13.5l4 .5"/><path d="M17 6.5l.5 4-4 .5"/>',
+        'shield-check' => '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+        'package' => '<path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5v-9z"/><path d="M3.5 7.5L12 12l8.5-4.5"/><path d="M12 12v9"/><path d="M7.8 5.3l8.4 4.5"/>',
+        'box' => '<rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M3 7l2-3h14l2 3"/><path d="M10 11h4"/>',
+        'bag' => '<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>',
+        'truck' => '<path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+        'globe' => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+        'award' => '<circle cx="12" cy="9" r="6"/><path d="M8.5 13.8L7 21l5-2.5 5 2.5-1.5-7.2"/><path d="M10 9l1.5 1.5L14.5 7.5"/>',
+        'users' => '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-6 6.5-6s5.9 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14c2.2.3 3.7 2.2 4 4.5"/>',
+        'phone' => '<path d="M5 3h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 7.1 7.1l1.4-2.3L21 15.5V19a2 2 0 0 1-2 2C10.7 21 3 13.3 3 5a2 2 0 0 1 2-2z"/>',
+        'mail' => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/>',
+        'map-pin' => '<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+        'clock' => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+        'arrow-right' => '<path d="M4 12h15"/><path d="M13 6l6 6-6 6"/>',
+        'arrow-up-right' => '<path d="M7 17L17 7"/><path d="M8 7h9v9"/>',
+        'arrow-left' => '<path d="M20 12H5"/><path d="M11 6l-6 6 6 6"/>',
+        'check' => '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+        'check-circle' => '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+        'chevron-down' => '<path d="M6 9l6 6 6-6"/>',
+        'chevron-right' => '<path d="M9 6l6 6-6 6"/>',
+        'chevron-left' => '<path d="M15 6l-6 6 6 6"/>',
+        'menu' => '<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>',
+        'x' => '<path d="M6 6l12 12"/><path d="M18 6L6 18"/>',
+        'search' => '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+        'download' => '<path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M4 19.5h16"/>',
+        'file-text' => '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/>',
+        'factory' => '<path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17H3z"/><path d="M7 17h2"/><path d="M12 17h2"/>',
+        'settings' => '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+        'layers' => '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',
+        'printer' => '<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
+        'palette' => '<path d="M12 3a9 9 0 0 0 0 18c1.2 0 1.8-.9 1.4-2l-.4-1a1.6 1.6 0 0 1 1.5-2.2H17a4 4 0 0 0 4-4c0-4.9-4-8.8-9-8.8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+        'scissors' => '<circle cx="6" cy="6.5" r="2.5"/><circle cx="6" cy="17.5" r="2.5"/><path d="M8 8l12 10"/><path d="M8 16L20 6"/>',
+        'tag' => '<path d="M3 12V4h8l10 10-7 7L3 12z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+        'headset' => '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M20 19c0 1.5-1.5 2.5-4 2.5h-2"/>',
+        'infinity' => '<path d="M12 12c-2-2.7-3.7-4-5.5-4a4 4 0 0 0 0 8c1.8 0 3.5-1.3 5.5-4zm0 0c2 2.7 3.7 4 5.5 4a4 4 0 0 0 0-8c-1.8 0-3.5 1.3-5.5 4z"/>',
+        'star' => '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5z"/>',
+        'quote' => '<path d="M9.5 6C6.5 7 5 9.3 5 12.5V18h5v-5H7.5c0-2.3 1-3.8 3-4.6L9.5 6z"/><path d="M18.5 6c-3 1-4.5 3.3-4.5 6.5V18h5v-5h-2.5c0-2.3 1-3.8 3-4.6L18.5 6z"/>',
+        'plus' => '<path d="M12 5v14"/><path d="M5 12h14"/>',
+        'minus' => '<path d="M5 12h14"/>',
+        'trash' => '<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/>',
+        'target' => '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+        'eye' => '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+        'heart' => '<path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20z"/>',
+        'droplet' => '<path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"/>',
+        'zap' => '<path d="M13 2.5L4.5 13.5H12l-1 8 8.5-11H12l1-8z"/>',
+        'feather' => '<path d="M20 4c-7 0-13 5-13 12v4"/><path d="M20 4c0 8-5 13-11 13"/><path d="M7 14h6"/>',
+        'ruler' => '<path d="M3 16L16 3l5 5L8 21l-5-5z"/><path d="M7.5 11.5l2 2M10.5 8.5l2 2M13.5 5.5l2 2"/>',
+        'clipboard' => '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M9 11l2 2 4-4"/><path d="M9 17h6"/>',
+        'calendar' => '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/>',
+        'home' => '<path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
+        'image' => '<rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 8.5"/>',
+        'send' => '<path d="M21 3L10.5 13.5"/><path d="M21 3l-6.5 18-4-7.5L3 9.5 21 3z"/>',
+        'hanger' => '<path d="M12 8.5a2.5 2.5 0 1 0-2.5-2.5"/><path d="M12 8.5v1.5L2.8 16.5A1.5 1.5 0 0 0 3.7 19h16.6a1.5 1.5 0 0 0 .9-2.5L12 10"/>',
+        'rfid' => '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8.5 12a3.5 3.5 0 0 1 3.5-3.5"/><path d="M8.5 12a3.5 3.5 0 0 0 3.5 3.5"/><circle cx="12" cy="12" r="1"/><path d="M15 9.5a3.5 3.5 0 0 1 0 5"/>',
+        'shirt' => '<path d="M8 3l-5 3 2 5 3-1.5V21h8V9.5l3 1.5 2-5-5-3c-.5 1.7-2 3-4 3S8.5 4.7 8 3z"/>',
+        'cup' => '<path d="M5 6h14l-1.5 15h-11L5 6z"/><path d="M4 3.5h16V6H4z"/><path d="M6 11h12"/>',
+        'gift' => '<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v9h14v-9"/><path d="M12 8v13"/><path d="M12 8C10 4 6.5 4.5 7 7c.3 1 2.5 1 5 1zm0 0c2-4 5.5-3.5 5-1-.3 1-2.5 1-5 1z"/>',
+        'sparkle' => '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7L19 16z"/>',
+        'chart' => '<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
+        'lock' => '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>',
+        'link' => '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+        'building' => '<path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M7.5 8h1M7.5 12h1M7.5 16h1M15.5 13h1M15.5 17h1"/><path d="M2.5 21h19"/>',
+        'circle' => '<circle cx="12" cy="12" r="8"/>',
+        'cap' => '<path d="M3.5 15.5c0-5 3.8-9 8.5-9s8.5 4 8.5 9"/><path d="M3.5 15.5h17"/><path d="M12 6.5v-1.2"/><path d="M12 6.5c-1.5 2.5-2 5.5-2 9"/><path d="M3.5 15.5c-.8.8-.6 2 1 2.2l7 .8"/>',
+        'user' => '<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6.5 8-6.5s7.2 2.5 8 6.5"/>',
+        'receipt' => '<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+        'cash' => '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/>',
+        'refresh' => '<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/>',
+        'sliders' => '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+        'grid' => '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
+        'alert' => '<path d="M12 3.5l9.5 16.5h-19L12 3.5z"/><path d="M12 10v4.5"/><path d="M12 17.5v.2"/>',
+        'filter' => '<path d="M4 5h16l-6 7.5V19l-4 1.5v-8L4 5z"/>',
+        'facebook' => '<path d="M14 8.5V6.8c0-.8.5-1.3 1.3-1.3H17V2.5h-2.5C11.9 2.5 11 4 11 6.3v2.2H8.5v3H11v10h3v-10h2.6l.4-3H14z" fill="currentColor" stroke="none"/>',
+        'linkedin' => '<path d="M4.5 9h3.2v11H4.5zM6.1 3.5a1.8 1.8 0 1 1 0 3.7 1.8 1.8 0 0 1 0-3.7zM10 9h3v1.5c.5-.9 1.7-1.8 3.4-1.8 3.4 0 4 2.2 4 5.1V20h-3.2v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V20H10V9z" fill="currentColor" stroke="none"/>',
+        'instagram' => '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
+        'youtube' => '<path d="M21.6 7.5a2.6 2.6 0 0 0-1.8-1.8C18.2 5.2 12 5.2 12 5.2s-6.2 0-7.8.5A2.6 2.6 0 0 0 2.4 7.5 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.5 2.6 2.6 0 0 0 1.8 1.8c1.6.5 7.8.5 7.8.5s6.2 0 7.8-.5a2.6 2.6 0 0 0 1.8-1.8c.3-1.5.4-3 .4-4.5s-.1-3-.4-4.5zM10 15.1V8.9l5.2 3.1L10 15.1z" fill="currentColor" stroke="none"/>',
+        'x-social' => '<path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z" fill="currentColor" stroke="none"/>',
+        'whatsapp' => '<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 8.3c.3-.6.6-.6.9-.6h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .5-.1.6l-.6.7c-.1.2-.1.4 0 .6.6 1 1.4 1.8 2.5 2.4.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.3.4.5 0 .6-.2 1.3-.8 1.7-.6.4-1.5.6-2.5.3-1.7-.5-3.4-1.8-4.6-3.4-1.1-1.5-1.4-3-1-4z" fill="currentColor" stroke="none"/>',
+        'pause' => '<path d="M9 5v14M15 5v14"/>',
+        'play' => '<path d="M7 4.5v15l12-7.5-12-7.5z"/>',
+        'heart-fill' => '<path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20z" fill="currentColor"/>',
+        'ruler-tape' => '<rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/>',
+        'store' => '<path d="M4 9.5L5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 11.5V20h13v-8.5"/><path d="M10 20v-5h4v5"/>',
+        'cart' => '<path d="M2.5 3.5h2.3l2.4 11.3a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.4-1.1L21 7.5H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/>',
+        'headphones' => '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/>',
+        'pot' => '<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-6z"/><path d="M2 10h20"/><path d="M9 6.5c0-1 .8-1.5 1.5-1.5h3c.7 0 1.5.5 1.5 1.5V10H9V6.5z"/>',
+        'heart-pulse' => '<path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20z"/><path d="M5 12h3.5l1.5-2.5 2.5 5 1.5-2.5H19"/>',
+        'puzzle' => '<path d="M5 8h3.5a2 2 0 1 1 4 0H16v3.5a2 2 0 1 1 0 4V19H12.5a2 2 0 1 0-4 0H5v-3.5a2 2 0 1 0 0-4V8z"/>',
+        'paw' => '<circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="5.8" r="1.8"/><circle cx="15.5" cy="6.5" r="1.8"/><circle cx="18.5" cy="10.5" r="1.8"/><path d="M8.5 17.5c0-3 2-5.5 4.5-5.5s4 2 4 4.2c0 2.3-2 3.3-4 2.6-1.7-.6-2.6.5-3.4.5-.7 0-1.1-.8-1.1-1.8z"/>',
+        'wrench' => '<path d="M14.5 6.5a4 4 0 0 0 5 5l-9 9a2.1 2.1 0 0 1-3-3l9-9a4 4 0 0 0-2-2z"/><path d="M14.5 6.5a4 4 0 0 1 5-3l-2.5 2.5.5 2 2 .5 2.5-2.5a4 4 0 0 1-3 5"/>',
+        'monitor' => '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6"/><path d="M12 16v4"/>',
+        'basket' => '<path d="M3 10h18l-1.8 9a1.5 1.5 0 0 1-1.5 1.2H6.3a1.5 1.5 0 0 1-1.5-1.2L3 10z"/><path d="M7.5 10l3-6"/><path d="M16.5 10l-3-6"/><path d="M9 14v3M12 14v3M15 14v3"/>',
+        'pen' => '<path d="M15.5 4.5l4 4L8 20H4v-4L15.5 4.5z"/><path d="M13 7l4 4"/>',
+        'book' => '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H12v16H5.5A1.5 1.5 0 0 1 4 18.5v-13z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H12v16h6.5a1.5 1.5 0 0 0 1.5-1.5v-13z"/>',
+        'bolt' => '<path d="M13 2.5L4.5 13.5H12l-1 8 8.5-11H12l1-8z"/>',
+        'shield' => '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/>',
+        'pill' => '<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-40 12 12)"/><path d="M9.7 9.4l4.6 5.2"/>',
+        'baby' => '<circle cx="12" cy="9" r="5.5"/><path d="M10 8.5h.01M14 8.5h.01"/><path d="M10.5 11a2 2 0 0 0 3 0"/><path d="M12 3.5c-.8 1-.5 2 .5 2"/><path d="M7 17.5c1.2 1.9 2.9 3 5 3s3.8-1.1 5-3"/>',
+        'mountain' => '<path d="M2.5 20L9 8l4 7 2.5-4 6 9h-19z"/><path d="M7.4 11l1.6 1.5 1.5-1.5"/>',
+        'fork' => '<path d="M7 3v7a2.5 2.5 0 0 0 5 0V3"/><path d="M9.5 3v18"/><path d="M17 3c-1.7 1-2.5 3.5-2.5 6.5V13H17v8"/>',
+        'fish' => '<path d="M3 12c3-4.5 7-6 11-5 2.5.6 4.5 2.4 6 5-1.5 2.6-3.5 4.4-6 5-4 1-8-.5-11-5z"/><path d="M3 12l-1-3.5M3 12l-1 3.5"/><circle cx="16" cy="11" r=".8"/>',
+        'flame' => '<path d="M12 21c-4 0-7-2.7-7-6.5 0-3 2-5.2 3.5-6.8.3 1.7 1.2 2.8 2.3 3.3C10.5 7.5 12 4.5 14.5 3c-.3 2.8.8 4.5 2.2 6 1.4 1.4 2.3 3.2 2.3 5.5 0 3.8-3 6.5-7 6.5z"/>',
+        'percent' => '<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+        'shield-lock' => '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/>',
+        'return' => '<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
+        'sun' => '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+        'moon' => '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+        'log-out' => '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/>',
+        'archive' => '<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 12h4"/>',
+        'restore' => '<path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/><path d="M12 8v4l3 2"/>',
+        'activity' => '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+        'key' => '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M17 6l3 3"/><path d="M15 8l2 2"/>',
+        'coins' => '<ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M9 14v4c0 1.7 2.7 3 6 3s6-1.3 6-3v-4c0-1.7-2.7-3-6-3"/>',
+        'warehouse' => '<path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8"/><path d="M7 17h10"/>',
+        'crown' => '<path d="M3.5 8l4.5 4 4-6.5 4 6.5 4.5-4-2 10.5h-13L3.5 8z"/><path d="M5.5 21h13"/>',
+    ];
+
+    public static function svg(string $name, string $class = 'icon'): string
+    {
+        $paths = self::PATHS[$name] ?? self::PATHS['circle'];
+
+        return '<svg class="'.e($class).'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'.$paths.'</svg>';
+    }
+
+    public static function options(): array
+    {
+        $names = array_keys(self::PATHS);
+
+        return array_combine($names, array_map(fn ($n) => ucwords(str_replace('-', ' ', $n)), $names));
+    }
+}
